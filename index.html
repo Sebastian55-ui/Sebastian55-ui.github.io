@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio profesional de Desarrollador Backend .NET. Experiencia en C#, ASP.NET Core, Blazor, Entity Framework Core y desarrollo Full Stack.">
+  <title>Portafolio | Desarrollador Backend .NET</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-2: #f0f4f9;
+      --text: #172033;
+      --muted: #65718a;
+      --line: #e3e9f2;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eaf1ff;
+      --shadow: 0 18px 55px rgba(28, 48, 84, .08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(227,233,242,.85);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; color: var(--text); }
+    .hero { padding: 92px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .8fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .83rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--accent); }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.65rem); line-height: 1.06; letter-spacing: -.065em; margin: 18px 0 22px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 19px; border-radius: 12px; font-weight: 700; font-size: .94rem; transition: .2s; border: 1px solid transparent; }
+    .btn-primary { color: white; background: var(--accent); box-shadow: 0 8px 20px rgba(37,99,235,.2); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-secondary { background: white; border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .profile-card:before { content: ""; position: absolute; width: 180px; height: 180px; background: var(--accent-soft); border-radius: 50%; top: -90px; right: -65px; }
+    .avatar { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 24px; color: var(--accent); background: var(--accent-soft); font-size: 1.8rem; font-weight: 850; position: relative; }
+    .profile-card h2 { font-size: 1.25rem; margin: 20px 0 2px; letter-spacing: -.03em; }
+    .profile-card p { margin: 0; color: var(--muted); }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: #18794e; background: #eaf8f0; border-radius: 999px; padding: 7px 11px; font-size: .8rem; font-weight: 700; }
+    .status i { width: 7px; height: 7px; background: #22a06b; border-radius: 50%; }
+    .quick-facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 35px; }
+    .fact { padding: 16px; border: 1px solid var(--line); background: white; border-radius: 15px; }
+    .fact strong { display: block; font-size: .93rem; }
+    .fact span { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
+    section { padding: 72px 0; }
+    .section-head { max-width: 650px; margin-bottom: 32px; }
+    .section-kicker { color: var(--accent); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    h2.section-title { margin: 8px 0 10px; font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.05em; line-height: 1.15; }
+    .section-desc { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .highlight-list { display: grid; gap: 15px; }
+    .highlight { display: flex; gap: 13px; align-items: flex-start; }
+    .check { width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); border-radius: 9px; font-weight: 900; }
+    .highlight strong { display: block; font-size: .95rem; }
+    .highlight span { display: block; color: var(--muted); font-size: .86rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill-card { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 22px; }
+    .skill-card h3 { margin: 0 0 14px; font-size: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-block; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); color: #43516b; font-size: .8rem; font-weight: 650; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; transition: .2s; }
+    .project:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c8d7f5; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .project-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: var(--accent); background: var(--accent-soft); font-size: 1.2rem; font-weight: 800; }
+    .project-type { color: var(--muted); font-size: .76rem; font-weight: 700; }
+    .project h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.02em; }
+    .project p { color: var(--muted); font-size: .91rem; margin: 0 0 17px; }
+    .project .tags { margin-top: 16px; }
+    .private-note { margin-top: 18px; padding: 14px 16px; background: #eef4ff; border: 1px solid #dce8ff; border-radius: 12px; color: #40577e; font-size: .85rem; }
+    .timeline { border-left: 2px solid var(--line); margin-left: 9px; padding-left: 27px; display: grid; gap: 25px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; left: -35px; top: 6px; width: 14px; height: 14px; background: var(--accent); border: 4px solid var(--accent-soft); border-radius: 50%; }
+    .timeline-item h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .timeline-item .meta { color: var(--accent); font-weight: 700; font-size: .82rem; }
+    .timeline-item p { color: var(--muted); margin: 8px 0 0; font-size: .92rem; }
+    .contact-box { background: #edf3ff; border: 1px solid #dce7ff; border-radius: 25px; padding: 38px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box h2 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -.045em; }
+    .contact-box p { color: var(--muted); margin: 0; max-width: 560px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding-top: 22px; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .profile-card { max-width: 480px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1100px); }
+      nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); padding: 18px 22px; flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 55px 0 45px; }
+      section { padding: 55px 0; }
+      .quick-facts { grid-template-columns: 1fr; }
+      .skills-grid, .projects { grid-template-columns: 1fr; }
+      .panel, .project { padding: 21px; }
+      .contact-box { padding: 27px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#inicio">Dev<span>Portfolio.</span></a>
+        <button class="menu-btn" aria-label="Abrir menú" onclick="document.querySelector('.nav-links').classList.toggle('open')">Menú</button>
+        <div class="nav-links">
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Portafolio profesional</div>
+          <h1>Desarrollador<br><span>Backend .NET</span></h1>
+          <p class="lead">Construyo soluciones de software, APIs REST y módulos de negocio enfocados en resolver necesidades reales mediante código mantenible, bases de datos y buenas prácticas de desarrollo.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn-secondary" href="#contacto">Contactarme</a>
+          </div>
+          <div class="quick-facts">
+            <div class="fact"><strong>Backend</strong><span>C# · ASP.NET Core</span></div>
+            <div class="fact"><strong>Datos</strong><span>SQL · Entity Framework</span></div>
+            <div class="fact"><strong>Full Stack</strong><span>React · Node.js</span></div>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">SP</div>
+          <h2>Desarrollador de Software</h2>
+          <p>Backend .NET | Desarrollo Full Stack</p>
+          <div class="status"><i></i> Abierto a oportunidades profesionales</div>
+          <div style="height:1px;background:var(--line);margin:24px 0 18px"></div>
+          <p style="font-size:.88rem">Interesado en arquitectura de software, buenas prácticas, bases de datos y crecimiento profesional continuo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Perfil</div>
+          <h2 class="section-title">Sobre mí</h2>
+          <p class="section-desc">Experiencia construyendo funcionalidades backend y soluciones administrativas, con interés en seguir creciendo como desarrollador.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Soy Desarrollador Backend .NET con experiencia en la construcción de APIs REST, módulos de lógica de negocio y soluciones administrativas utilizando C#, ASP.NET Core, Blazor y Entity Framework Core.</p>
+            <p>He participado en equipos de desarrollo de hasta 10 personas, trabajando en funcionalidades relacionadas con procesos financieros, validación de créditos, importación automática de datos desde Excel y mantenimiento de reportes y cálculos mediante SQL.</p>
+            <p>También he desarrollado proyectos personales Full Stack, incluyendo una aplicación de comercio electrónico con catálogo, carrito de compras, autenticación y administración de pedidos.</p>
+          </div>
+          <div class="panel highlight-list">
+            <div class="highlight"><div class="check">✓</div><div><strong>Desarrollo de APIs y servicios</strong><span>Diseño de endpoints y lógica de negocio.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Integración con bases de datos</strong><span>Consultas SQL y acceso a datos con Entity Framework Core.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Trabajo colaborativo</strong><span>Experiencia trabajando con equipos y Git/Azure DevOps.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Documentación técnica</strong><span>Documentación de funcionalidades y soluciones desarrolladas.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" style="background:#f0f4f9">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Tecnologías</div>
+          <h2 class="section-title">Habilidades técnicas</h2>
+          <p class="section-desc">Herramientas y tecnologías utilizadas en proyectos profesionales y personales.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Backend</h3><div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">ASP.NET Core</span><span class="tag">APIs REST</span><span class="tag">Node.js</span><span class="tag">Express</span></div></div>
+          <div class="skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">Blazor</span><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+          <div class="skill-card"><h3>Bases de datos</h3><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Entity Framework Core</span></div></div>
+          <div class="skill-card"><h3>Herramientas</h3><div class="tags"><span class="tag">Git</span><span class="tag">Azure DevOps</span><span class="tag">Visual Studio</span><span class="tag">VS Code</span></div></div>
+          <div class="skill-card"><h3>Prácticas</h3><div class="tags"><span class="tag">Lógica de negocio</span><span class="tag">Documentación técnica</span><span class="tag">Depuración</span><span class="tag">Trabajo en equipo</span></div></div>
+          <div class="skill-card"><h3>Intereses</h3><div class="tags"><span class="tag">Arquitectura de software</span><span class="tag">Buenas prácticas</span><span class="tag">Bases de datos</span><span class="tag">Full Stack</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Trabajo destacado</div>
+          <h2 class="section-title">Proyectos y experiencia aplicada</h2>
+          <p class="section-desc">Una muestra de funcionalidades y soluciones desarrolladas en entornos profesionales y proyectos personales.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><div class="project-icon">₿</div><span class="project-type">Experiencia profesional</span></div>
+            <h3>Módulos de gestión financiera y créditos</h3>
+            <p>Desarrollo y mantenimiento de funcionalidades de negocio relacionadas con el cálculo de intereses y la validación de solicitudes de crédito, apoyando procesos administrativos y financieros.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">SQL</span><span class="tag">Lógica de negocio</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">⇧</div><span class="project-type">Experiencia profesional</span></div>
+            <h3>Automatización de importación de Excel</h3>
+            <p>Implementación de procesos para importar información desde archivos Excel, reduciendo tareas manuales y facilitando la incorporación de datos a los sistemas internos.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Excel</span><span class="tag">Procesamiento de datos</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">▤</div><span class="project-type">Experiencia profesional</span></div>
+            <h3>Mantenimiento de reportes y consultas</h3>
+            <p>Corrección de errores en reportes y ajustes de cálculos financieros mediante consultas SQL, contribuyendo a la consistencia de la información presentada por las aplicaciones.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">Bases de datos</span><span class="tag">Depuración</span><span class="tag">Reportes</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">🛒</div><span class="project-type">Proyecto personal · Full Stack</span></div>
+            <h3>Aplicación de comercio electrónico</h3>
+            <p>Desarrollo independiente de una aplicación de e-commerce con catálogo de productos, carrito de compras, autenticación de usuarios y gestión de pedidos, integrando frontend y backend.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+        <div class="private-note"><strong>Nota sobre proyectos empresariales:</strong> las experiencias profesionales se presentan mediante descripciones funcionales y tecnologías generales. No se publica código fuente, información interna ni datos confidenciales de las compañías.</div>
+      </div>
+    </section>
+
+    <section id="experiencia" style="background:#f0f4f9">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Trayectoria</div>
+          <h2 class="section-title">Experiencia profesional</h2>
+          <p class="section-desc">Participación en el desarrollo y evolución de soluciones de software.</p>
+        </div>
+        <div class="panel">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="meta">Desarrollo de software · Backend</div>
+              <h3>Desarrollador Backend .NET</h3>
+              <p>Construcción de APIs REST, módulos de lógica de negocio y soluciones administrativas con C#, ASP.NET Core, Blazor y Entity Framework Core. Participación en funcionalidades financieras, automatización de importaciones, mantenimiento de reportes, consultas SQL y documentación técnica. Trabajo colaborativo en equipos de hasta 10 integrantes.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="meta">Proyectos personales · Full Stack</div>
+              <h3>Desarrollador Full Stack</h3>
+              <p>Diseño y desarrollo independiente de aplicaciones web utilizando React, Node.js y MySQL, incluyendo una solución de comercio electrónico con funcionalidades de usuario y administración.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Hablemos</div>
+            <h2>¿Trabajamos juntos?</h2>
+            <p>Estoy interesado en oportunidades Backend .NET y Full Stack que me permitan aportar mis conocimientos, asumir nuevos retos y continuar creciendo profesionalmente.</p>
+          </div>
+          <div class="tags" style="margin-top:22px">
+            <a class="tag" href="mailto:sebvel03@gmail.com">sebvel03@gmail.com</a>
+            <a class="tag" href="tel:+573057804768">+57 305 780 4768</a>
+            <a class="tag" href="https://github.com/Sebastian55-ui/Sebastian55-ui.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="tag" href="https://www.linkedin.com/in/sebastian-peña-velasco-378a31270/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Portafolio profesional · Desarrollador Backend .NET</span>
+      <span>Diseñado para mostrar experiencia y proyectos de software.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => document.querySelector(".nav-links").classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
