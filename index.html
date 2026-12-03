@@ -125,9 +125,13 @@
       .contact-box { padding: 27px; }
       .footer-inner { flex-direction: column; }
     }
+    .lang-btn { font: inherit; font-size: .82rem; font-weight: 700; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: .2s; }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   </style>
 </head>
 <body>
+  <div id="app">
   <header>
     <div class="container">
       <nav>
@@ -139,6 +143,7 @@
           <a href="#proyectos">Proyectos</a>
           <a href="#experiencia">Experiencia</a>
           <a href="#contacto">Contacto</a>
+          <button type="button" class="lang-btn" data-lang-toggle aria-label="Switch to English">EN</button>
         </div>
       </nav>
     </div>
@@ -299,11 +304,210 @@
       <span>Diseñado para mostrar experiencia y proyectos de software.</span>
     </div>
   </footer>
+  </div>
+  <template id="tpl-en">
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#inicio">Dev<span>Portfolio.</span></a>
+        <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">Menu</button>
+        <div class="nav-links">
+          <a href="#sobre-mi">About me</a>
+          <a href="#habilidades">Skills</a>
+          <a href="#proyectos">Projects</a>
+          <a href="#experiencia">Experience</a>
+          <a href="#contacto">Contact</a>
+          <button type="button" class="lang-btn" data-lang-toggle aria-label="Cambiar a español">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Professional portfolio</div>
+          <h1>Backend<br><span>.NET Developer</span></h1>
+          <p class="lead">I build software solutions, REST APIs and business modules focused on solving real needs through maintainable code, databases and good development practices.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyectos">View projects</a>
+            <a class="btn btn-secondary" href="#contacto">Contact me</a>
+          </div>
+          <div class="quick-facts">
+            <div class="fact"><strong>Backend</strong><span>C# · ASP.NET Core</span></div>
+            <div class="fact"><strong>Data</strong><span>SQL · Entity Framework</span></div>
+            <div class="fact"><strong>Full Stack</strong><span>React · Node.js</span></div>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">SP</div>
+          <h2>Software Developer</h2>
+          <p>Backend .NET | Full Stack Development</p>
+          <div class="status"><i></i> Open to professional opportunities</div>
+          <div style="height:1px;background:var(--line);margin:24px 0 18px"></div>
+          <p style="font-size:.88rem">Interested in software architecture, best practices, databases and continuous professional growth.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Profile</div>
+          <h2 class="section-title">About me</h2>
+          <p class="section-desc">Experience building backend features and administrative solutions, with a drive to keep growing as a developer.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am a Backend .NET Developer with experience building REST APIs, business logic modules and administrative solutions using C#, ASP.NET Core, Blazor and Entity Framework Core.</p>
+            <p>I have worked in development teams of up to 10 people, on features related to financial processes, loan validation, automatic data import from Excel, and maintenance of reports and calculations using SQL.</p>
+            <p>I have also built personal Full Stack projects, including an e-commerce application with a catalog, shopping cart, authentication and order management.</p>
+          </div>
+          <div class="panel highlight-list">
+            <div class="highlight"><div class="check">✓</div><div><strong>API and service development</strong><span>Endpoint design and business logic.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Database integration</strong><span>SQL queries and data access with Entity Framework Core.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Collaborative work</strong><span>Experience working in teams with Git/Azure DevOps.</span></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Technical documentation</strong><span>Documentation of the features and solutions I develop.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" style="background:#f0f4f9">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Technologies</div>
+          <h2 class="section-title">Technical skills</h2>
+          <p class="section-desc">Tools and technologies used in professional and personal projects.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Backend</h3><div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">ASP.NET Core</span><span class="tag">REST APIs</span><span class="tag">Node.js</span><span class="tag">Express</span></div></div>
+          <div class="skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">Blazor</span><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+          <div class="skill-card"><h3>Databases</h3><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Entity Framework Core</span></div></div>
+          <div class="skill-card"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">Azure DevOps</span><span class="tag">Visual Studio</span><span class="tag">VS Code</span></div></div>
+          <div class="skill-card"><h3>Practices</h3><div class="tags"><span class="tag">Business logic</span><span class="tag">Technical documentation</span><span class="tag">Debugging</span><span class="tag">Teamwork</span></div></div>
+          <div class="skill-card"><h3>Interests</h3><div class="tags"><span class="tag">Software architecture</span><span class="tag">Best practices</span><span class="tag">Databases</span><span class="tag">Full Stack</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Featured work</div>
+          <h2 class="section-title">Projects and applied experience</h2>
+          <p class="section-desc">A sample of features and solutions built in professional settings and personal projects.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><div class="project-icon">₿</div><span class="project-type">Professional experience</span></div>
+            <h3>Financial management and loan modules</h3>
+            <p>Development and maintenance of business features related to interest calculation and loan application validation, supporting administrative and financial processes.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">SQL</span><span class="tag">Business logic</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">⇧</div><span class="project-type">Professional experience</span></div>
+            <h3>Excel import automation</h3>
+            <p>Implementation of processes to import information from Excel files, reducing manual work and making it easier to load data into internal systems.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Excel</span><span class="tag">Data processing</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">▤</div><span class="project-type">Professional experience</span></div>
+            <h3>Report and query maintenance</h3>
+            <p>Fixing errors in reports and adjusting financial calculations through SQL queries, helping keep the information shown by the applications consistent.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">Databases</span><span class="tag">Debugging</span><span class="tag">Reports</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><div class="project-icon">🛒</div><span class="project-type">Personal project · Full Stack</span></div>
+            <h3>E-commerce application</h3>
+            <p>Independent development of an e-commerce application with a product catalog, shopping cart, user authentication and order management, integrating frontend and backend.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+        <div class="private-note"><strong>Note on company projects:</strong> professional experience is presented through functional descriptions and general technologies. No source code, internal information or confidential company data is published.</div>
+      </div>
+    </section>
+
+    <section id="experiencia" style="background:#f0f4f9">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Career</div>
+          <h2 class="section-title">Professional experience</h2>
+          <p class="section-desc">Taking part in the development and evolution of software solutions.</p>
+        </div>
+        <div class="panel">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="meta">Software development · Backend</div>
+              <h3>Backend .NET Developer</h3>
+              <p>Building REST APIs, business logic modules and administrative solutions with C#, ASP.NET Core, Blazor and Entity Framework Core. Work on financial features, import automation, report maintenance, SQL queries and technical documentation. Collaborative work in teams of up to 10 members.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="meta">Personal projects · Full Stack</div>
+              <h3>Full Stack Developer</h3>
+              <p>Independent design and development of web applications using React, Node.js and MySQL, including an e-commerce solution with user and admin features.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Let’s talk</div>
+            <h2>Shall we work together?</h2>
+            <p>I am interested in Backend .NET and Full Stack opportunities where I can contribute my knowledge, take on new challenges and keep growing professionally.</p>
+          </div>
+          <div class="tags" style="margin-top:22px">
+            <a class="tag" href="mailto:sebvel03@gmail.com">sebvel03@gmail.com</a>
+            <a class="tag" href="tel:+573057804768">+57 305 780 4768</a>
+            <a class="tag" href="https://github.com/Sebastian55-ui/Sebastian55-ui.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="tag" href="https://www.linkedin.com/in/sebastian-peña-velasco-378a31270/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Professional portfolio · Backend .NET Developer</span>
+      <span>Designed to showcase software experience and projects.</span>
+    </div>
+  </footer>
+  </template>
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => document.querySelector(".nav-links").classList.remove("open"));
+    var TXT = {
+      es: { title: "Portafolio | Desarrollador Backend .NET", desc: "Portafolio profesional de Desarrollador Backend .NET. Experiencia en C#, ASP.NET Core, Blazor, Entity Framework Core y desarrollo Full Stack." },
+      en: { title: "Portfolio | Backend .NET Developer", desc: "Professional portfolio of a Backend .NET Developer. Experience in C#, ASP.NET Core, Blazor, Entity Framework Core and Full Stack development." }
+    };
+    var app = document.getElementById("app");
+    var html = { es: app.innerHTML, en: document.getElementById("tpl-en").innerHTML };
+    function setLang(l) {
+      app.innerHTML = html[l];
+      document.documentElement.lang = l;
+      document.title = TXT[l].title;
+      document.querySelector('meta[name="description"]').setAttribute("content", TXT[l].desc);
+      document.getElementById("year").textContent = new Date().getFullYear();
+      try { localStorage.setItem("lang", l); } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-lang-toggle]")) {
+        setLang(document.documentElement.lang === "en" ? "es" : "en");
+        return;
+      }
+      if (e.target.closest(".nav-links a")) {
+        var n = document.querySelector(".nav-links");
+        if (n) n.classList.remove("open");
+      }
     });
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    if (saved !== "es" && saved !== "en") saved = (navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+    setLang(saved);
   </script>
 </body>
 </html>
